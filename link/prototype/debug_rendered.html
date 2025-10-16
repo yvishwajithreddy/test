@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   
+    <link rel="shortcut icon" href="/static/favicon.ico">
+
+  <meta charset="UTF-8" />
+  <title>Candidate Assessment</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background-color: #f3f4f6;
+      font-family: 'Inter', sans-serif;
+    }
+    .question-panel {
+  position: relative;
+  background: #fff;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  transition: background 0.3s;
+  overflow: hidden;
+}
+
+.question-panel::before {
+  content: "Face D Interview";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-20deg);
+  font-size: 2.5rem;
+  color: rgba(0, 0, 0, 0.08);
+  font-weight: 1500px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 0;
+}
+
+    .sidebar-btn {
+      width: 2.2rem;
+      height: 2.2rem;
+      border-radius: 0.5rem;
+      background: #e0e7ff;
+      color: #1d2686;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      margin-bottom: 0.5rem;
+    }
+    .sidebar-btn.active,
+    .sidebar-btn.answered {
+      background: #1d2686 !important;
+      color: #fff !important;
+    }
+    .question-panel.bg-green-100 { background: #d1fae5 !important; }
+    .question-panel.bg-red-100 { background: #fee2e2 !important; }
+   /* .correct-answer {
+  border: 2px solid #10b981;
+  border-radius: 6px;
+  padding: 4px 8px;
+}
+.wrong-answer {
+  border: 2px solid #ef4444;
+  border-radius: 6px;
+  padding: 4px 8px;
+} */
+
+    /* Popup Messages */
+    .popup-message {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background-color: #D32F2F; /* Red */
+      color: #fff;               /* White text */
+      padding: 14px 20px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 500;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+      z-index: 9999;
+      opacity: 0.95;
+      animation: slide-down 0.4s ease-out;
+    }
+
+    @keyframes slide-in {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 0.95; }
+    }
+
+    @keyframes slide-down {
+      from { transform: translateY(-100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 0.95; }
+    }
+
+  </style>
+</head>
+<body>
+<!-- Popup Container -->
+<div id="popupContainer"></div>
+
+<div class="text-white text-center bg-green-600 py-2 font-semibold text-lg">
+  <div class="flex justify-between items-center px-4">
+    <div class="text-left">
+      <div class="text-sm opacity-90">Assessment: Python Assessment</div>
+    </div>
+    <div>⏱ Time Left: <span id="timer">--:--</span></div>
+  </div>
+</div>
+<div id="timeoutAlert" class="hidden bg-yellow-100 text-yellow-800 text-center py-2 font-semibold text-sm">
+  ⏱ Time's up! Submitting your assessment...
+</div>
+
+<div class="flex max-w-6xl mx-auto mt-8 bg-white rounded-lg shadow">
+  <div class="p-4 border-r min-w-[90px] bg-gray-50">
+    <div class="mb-2 font-bold text-gray-700 text-center">Q Panel</div>
+    <div class="grid grid-cols-5 gap-2">
+      
+      <button type="button"
+              data-index="0"
+              class="sidebar-btn active">
+        01
+      </button>
+      
+      <button type="button"
+              data-index="1"
+              class="sidebar-btn ">
+        02
+      </button>
+      
+      <button type="button"
+              data-index="2"
+              class="sidebar-btn ">
+        03
+      </button>
+      
+      <button type="button"
+              data-index="3"
+              class="sidebar-btn ">
+        04
+      </button>
+      
+      <button type="button"
+              data-index="4"
+              class="sidebar-btn ">
+        05
+      </button>
+      
+    </div>
+  </div>
+
+  <div class="flex-1 p-6">
+
+
+    <form id="assessmentForm">
+      
+      <div class="question-panel relative"
+           data-question="0"
+           data-qid="5"
+           >
+        <div class="mb-2 font-bold text-lg text-gray-900">Question 1</div>
+        <div class="mb-2 text-gray-800">What does the functools.singledispatch decorator enable?</div>
+        
+      <div class="mb-2 font-semibold text-gray-700">Options</div>
+      <div class="options-list mb-2">
+        
+          
+            <label class="block mb-1 flex items-center gap-2">
+              <input type="radio"
+                     name="question_0"
+                     value="0"
+                     class="option-radio"
+                     data-question="0"
+                     data-option="0">
+              <span>It automatically converts all function arguments to a single, specified type.</span>
+            </label>
+          
+            <label class="block mb-1 flex items-center gap-2">
+              <input type="radio"
+                     name="question_0"
+                     value="1"
+                     class="option-radio"
+                     data-question="0"
+                     data-option="1">
+              <span>It allows a function to have different implementations based on the type of its first argument (generic functions).</span>
+            </label>
+          
+            <label class="block mb-1 flex items-center gap-2">
+              <input type="radio"
+                     name="question_0"
+                     value="2"
+                     class="option-radio"
+                     data-question="0"
+                     data-option="2">
+              <span>It ensures a function is only called once, similar to a singleton pattern.</span>
+            </label>
+          
+            <label class="block mb-1 flex items-center gap-2">
+              <input type="radio"
+                     name="question_0"
+                     value="3"
+                     class="option-radio"
+                     data-question="0"
+                     data-option="3">
+              <span>It dispatches function execution to a background thread pool.</span>
+            </label>
+          
+        
+      </div>
+      <a href="#" class="text-blue-600 text-sm underline" onclick="clearResponse('0');return false;">Clear Response</a>
+    
+      </div>
+      
+      <div class="question-panel relative"
+           data-question="1"
+           data-qid="1"
+           style="display:none">
+        <div class="mb-2 font-bold text-lg text-gray-900">Question 2</div>
+        <div class="mb-2 text-gray-800">What is the primary purpose of the weakref module in Python?</div>
+        
+      <div class="mb-2 font-semibold text-gray-700">Options</div>
+      <div class="options-list mb-2">
+        
+          
+            <label class="block mb-1 flex items-center gap-2">
+              <input type="radio"
+                     name="question_1"
+                     value="0"
+                     class="option-radio"
+                     data-question="1"
+                     data-option="0">
+              <span>To create thread-safe references to objects.</span>
+            </label>
+          
+            <label class="block mb-1 flex items-center gap-2">
+              <input type="radio"
+                     name="question_1"
+                     value="1"
+                     class="option-radio"
+                     data-question="1"
+                     data-option="1">
+              <span>To serialize objects into a byte stream more efficiently than pickle.</span>
+            </label>
+          
+            <label class="block mb-1 flex items-center gap-2">
+              <input type="radio"
+                     name="question_1"
+                     value="2"
+                     class="option-radio"
+                     data-question="1"
+                     data-option="2">
+              <span>To create deeply nested copies of objects.</span>
+            </label>
+          
+            <label class="block mb-1 flex items-center gap-2">
+              <input type="radio"
+                     name="question_1"
+                     value="3"
+                     class="option-radio"
+                     data-question="1"
+                     data-option="3">
+              <span>To create references to objects that don&#x27;t increase their reference count, allowing them to be garbage collected.</span>
+            </label>
+          
+        
+      </div>
+      <a href="#" class="text-blue-600 text-sm underline" onclick="clearResponse('1');return false;">Clear Response</a>
+    
+      </div>
+      
+      <div class="question-panel relative"
+           data-question="2"
+           data-qid="3"
+           style="display:none">
+        <div class="mb-2 font-bold text-lg text-gray-900">Question 3</div>
+        <div class="mb-2 text-gray-800">Why is unpickling data from an untrusted source a major security vulnerability?</div>
+        
+      <div class="mb-2 font-semibold text-gray-700">Options</div>
+      <div class="options-list mb-2">
+        
+          
+            <label class="block mb-1 flex items-center gap-2">
+              <input type="radio"
+                     name="question_2"
+                     value="0"
+                     class="option-radio"
+                     data-question="2"
+                     data-option="0">
+              <span>It can cause denial-of-service by consuming excessive memory (a &#x27;pickle bomb&#x27;).</span>
+            </label>
+          
+            <label class="block mb-1 flex items-center gap-2">
+              <input type="radio"
+                     name="question_2"
+                     value="1"
+                     class="option-radio"
+                     data-question="2"
+                     data-option="1">
+              <span>It can corrupt the Python interpreter&#x27;s memory, leading to a crash.</span>
+            </label>
+          
+            <label class="block mb-1 flex items-center gap-2">
+              <input type="radio"
+                     name="question_2"
+                     value="2"
+                     class="option-radio"
+                     data-question="2"
+                     data-option="2">
+              <span>It bypasses the Global Interpreter Lock (GIL), causing race conditions.</span>
+            </label>
+          
+            <label class="block mb-1 flex items-center gap-2">
+              <input type="radio"
+                     name="question_2"
+                     value="3"
+                     class="option-radio"
+                     data-question="2"
+                     data-option="3">
+              <span>It can execute arbitrary code, as the pickle format can contain instructions to import modules and call functions.</span>
+            </label>
+          
+        
+      </div>
+      <a href="#" class="text-blue-600 text-sm underline" onclick="clearResponse('2');return false;">Clear Response</a>
+    
+      </div>
+      
+      <div class="question-panel relative"
+           data-question="3"
+           data-qid="4"
+           style="display:none">
+        <div class="mb-2 font-bold text-lg text-gray-900">Question 4</div>
+        <div class="mb-2 text-gray-800">What is the primary advantage of using yield from instead of a direct for loop with yield?</div>
+        
+      <div class="mb-2 font-semibold text-gray-700">Options</div>
+      <div class="options-list mb-2">
+        
+          
+            <label class="block mb-1 flex items-center gap-2">
+              <input type="radio"
+                     name="question_3"
+                     value="0"
+                     class="option-radio"
+                     data-question="3"
+                     data-option="0">
+              <span>It is the only way to yield items from a tuple.</span>
+            </label>
+          
+            <label class="block mb-1 flex items-center gap-2">
+              <input type="radio"
+                     name="question_3"
+                     value="1"
+                     class="option-radio"
+                     data-question="3"
+                     data-option="1">
+              <span>It provides a direct, two-way channel between the outermost caller and the innermost sub-generator, forwarding send() and throw() calls.</span>
+            </label>
+          
+            <label class="block mb-1 flex items-center gap-2">
+              <input type="radio"
+                     name="question_3"
+                     value="2"
+                     class="option-radio"
+                     data-question="3"
+                     data-option="2">
+              <span>It is purely syntactic sugar with no performance or functional difference.</span>
+            </label>
+          
+            <label class="block mb-1 flex items-center gap-2">
+              <input type="radio"
+                     name="question_3"
+                     value="3"
+                     class="option-radio"
+                     data-question="3"
+                     data-option="3">
+              <span>It consumes less memory than a standard for loop.</span>
+            </label>
+          
+        
+      </div>
+      <a href="#" class="text-blue-600 text-sm underline" onclick="clearResponse('3');return false;">Clear Response</a>
+    
+      </div>
+      
+      <div class="question-panel relative"
+           data-question="4"
+           data-qid="2"
+           style="display:none">
+        <div class="mb-2 font-bold text-lg text-gray-900">Question 5</div>
+        <div class="mb-2 text-gray-800">When using itertools.groupby(), what is a critical pre-condition for the function to group all identical consecutive items correctly?</div>
+        
+      <div class="mb-2 font-semibold text-gray-700">Options</div>
+      <div class="options-list mb-2">
+        
+          
+            <label class="block mb-1 flex items-center gap-2">
+              <input type="radio"
+                     name="question_4"
+                     value="0"
+                     class="option-radio"
+                     data-question="4"
+                     data-option="0">
+              <span>The input iterable must be sorted by the same key that is used for grouping.</span>
+            </label>
+          
+            <label class="block mb-1 flex items-center gap-2">
+              <input type="radio"
+                     name="question_4"
+                     value="1"
+                     class="option-radio"
+                     data-question="4"
+                     data-option="1">
+              <span>The key function must always return a string.</span>
+            </label>
+          
+            <label class="block mb-1 flex items-center gap-2">
+              <input type="radio"
+                     name="question_4"
+                     value="2"
+                     class="option-radio"
+                     data-question="4"
+                     data-option="2">
+              <span>The input iterable must not contain duplicate items.</span>
+            </label>
+          
+            <label class="block mb-1 flex items-center gap-2">
+              <input type="radio"
+                     name="question_4"
+                     value="3"
+                     class="option-radio"
+                     data-question="4"
+                     data-option="3">
+              <span>The input iterable must be a list.</span>
+            </label>
+          
+        
+      </div>
+      <a href="#" class="text-blue-600 text-sm underline" onclick="clearResponse('4');return false;">Clear Response</a>
+    
+      </div>
+      
+    </form>
+
+    <div id="feedback" class="hidden p-2 rounded text-white text-center"></div>
+
+    <div class="flex justify-between mt-8">
+      <button id="prevBtn" class="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400" disabled>Previous</button>
+      <button id="nextBtn" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">Next</button>
+    </div>
+
+    <div id="submitWrapper" class="hidden flex justify-center mt-8">
+      <button id="submitBtn" class="px-6 py-2 bg-green-600 text-white rounded hover:bg-green-700">
+        Submit
+      </button>
+    </div>
+  </div>
+</div>
+<script>
+  const form = document.getElementById('assessmentForm');
+  const submitBtn = document.getElementById('submitBtn');
+
+  // Prevent form from submitting automatically
+  form.addEventListener('submit', (e) => {
+    e.preventDefault(); // Prevent default form submission
+    // We handle submission through our custom submit button click handler
+  });
+</script>
+
+<!-- Video Window at Bottom Right -->
+<div id="video-window" style="
+  position: fixed;
+  bottom: 10px;
+  left: 24px;
+  width: 260px;
+  height: 150px;
+  background: #000;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+  z-index: 9999;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+">
+  <video id="webcam-video" width="100%" height="100%" autoplay muted playsinline style="object-fit: cover;"></video>
+</div>
+
+<script>
+  const questions = document.querySelectorAll('.question-panel');
+  const sidebarBtns = document.querySelectorAll('.sidebar-btn');
+  let current = 0;
+  let answers = Array(questions.length).fill(null);
+  const question_ids = Array.from(questions).map(q => q.getAttribute('data-qid'));
+  let responseData = null;
+
+  function saveCurrentAnswer() {
+    const radios = questions[current].querySelectorAll('input[type="radio"]');
+    radios.forEach(radio => {
+      if (radio.checked) {
+        answers[current] = radio.value;
+        sidebarBtns[current].classList.add('answered');
+      }
+    });
+  }
+
+  function restoreAnswer(idx) {
+    const radios = questions[idx].querySelectorAll('input[type="radio"]');
+    radios.forEach(radio => {
+      radio.checked = (answers[idx] === radio.value);
+    });
+  }
+
+  function showFeedback(index) {
+    const feedback = document.getElementById('feedback');
+    if (!responseData) return feedback.classList.add("hidden");
+
+    const isCorrect = responseData.results[index] === true;
+    const correctAnswer = responseData.correct_answers[index];
+
+    if (answers[index] === null || answers[index] === '') {
+  feedback.innerHTML = "Option not selected.";
+  // feedback.innerHTML = "Option not selected.<br>Correct answer: " + correctAnswer;
+  // feedback.innerHTML = "Incorrect.<br>Correct answer: Python"; 
+  feedback.className = "bg-yellow-500 p-2 rounded text-white text-center";
+} else if (isCorrect) {
+  feedback.textContent = "Correct!";
+  feedback.className = "bg-green-500 p-2 rounded text-white text-center";
+} else {
+  feedback.innerHTML = "Incorrect.<br>Correct answer: " + correctAnswer;
+feedback.className = "bg-red-500 p-2 rounded text-white text-center";
+
+}
+
+
+    feedback.className = (isCorrect ? "bg-green-500" : "bg-red-500") + " p-2 rounded text-white text-center";
+    feedback.classList.remove("hidden");
+  }
+
+  function showQuestion(index) {
+    if (questions[current]) {
+      questions[current].style.display = 'none';
+    }
+    if (sidebarBtns[current]) {
+      sidebarBtns[current].classList.remove('active');
+    }
+    saveCurrentAnswer();
+    current = index;
+    
+    if (questions[current]) {
+      questions[current].style.display = '';
+    }
+    
+    if (sidebarBtns[current]) {
+      sidebarBtns[current].classList.add('active');
+    }
+
+    document.getElementById('prevBtn').disabled = current === 0;
+    document.getElementById('nextBtn').disabled = current === questions.length - 1;
+
+    restoreAnswer(current);
+
+    const submitWrapper = document.getElementById('submitWrapper');
+    const submitBtn = document.getElementById('submitBtn');
+    
+    // Show submit button on last question
+    if (current === questions.length - 1) {
+      submitWrapper.classList.remove('hidden');
+      if (submitBtn) {
+        submitBtn.disabled = false; // Ensure submit button is enabled
+        submitBtn.textContent = 'Submit';
+        submitBtn.style.backgroundColor = '#059669';
+      }
+    } else {
+      submitWrapper.classList.add('hidden');
+    }
+
+    showFeedback(current);
+  }
+
+  sidebarBtns.forEach((btn, idx) => {
+    btn.addEventListener('click', () => showQuestion(idx));
+  });
+
+  document.getElementById('prevBtn').addEventListener('click', e => {
+    e.preventDefault();
+    if (current > 0) showQuestion(current - 1);
+  });
+
+  document.getElementById('nextBtn').addEventListener('click', e => {
+    e.preventDefault();
+    if (current < questions.length - 1) showQuestion(current + 1);
+  });
+
+  function clearResponse(idx) {
+    const radios = questions[idx].querySelectorAll('input[type="radio"]');
+    radios.forEach(r => r.checked = false);
+    answers[idx] = null;
+    sidebarBtns[idx].classList.remove('answered');
+  }
+
+  let totalSeconds = Number("300");
+
+  function updateTimer() {
+    const min = String(Math.floor(totalSeconds / 60)).padStart(2, '0');
+    const sec = String(totalSeconds % 60).padStart(2, '0');
+    document.getElementById('timer').textContent = `${min}:${sec}`;
+
+    if (totalSeconds > 0) {
+      totalSeconds--;
+    } else {
+      clearInterval(timerInterval);
+      document.getElementById('timeoutAlert').classList.remove("hidden");
+      setTimeout(() => document.getElementById('submitBtn').click(), 1000);
+    }
+  }
+
+  let timerInterval = setInterval(updateTimer, 1000);
+  updateTimer();
+
+  document.getElementById('submitBtn').addEventListener('click', function (e) {
+    e.preventDefault();
+    
+    console.log('Submit button clicked');
+    
+    // Prevent multiple submissions
+    if (this.disabled) {
+      console.log('Submit button already disabled');
+      return;
+    }
+    
+    console.log('Starting submission process...');
+    clearInterval(timerInterval);
+    this.disabled = true;
+
+    // Collect all answers
+    answers = Array.from(questions).map((qPanel) => {
+      const selected = qPanel.querySelector('input[type="radio"]:checked');
+      return selected ? selected.value : null;
+    });
+
+    // Show loading state
+    this.textContent = 'Submitting...';
+    this.style.backgroundColor = '#9ca3af';
+
+    console.log('Sending answers:', answers);
+    console.log('Question IDs:', question_ids);
+    console.log('Token:', "1b495e47-aca4-4446-816c-9e78e7f24a02");
+    
+    fetch("/check-answers/", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-CSRFToken": ""
+      },
+      body: JSON.stringify({
+        answers: answers,
+        question_ids: question_ids,
+        token: "1b495e47-aca4-4446-816c-9e78e7f24a02"
+      })
+    })
+    .then(res => {
+      console.log('Response status:', res.status);
+      console.log('Response headers:', res.headers);
+      
+      if (!res.ok) {
+        return res.text().then(text => {
+          console.log('Error response body:', text);
+          throw new Error(`HTTP ${res.status}: ${text}`);
+        });
+      }
+      return res.json();
+    })
+    .then(data => {
+      console.log('Success response:', data);
+      
+      // ✅ Disable everything
+      localStorage.setItem('assessmentSubmitted', 'true');
+      disableAllButtonsForSubmission();
+      
+      // Show success message
+      this.textContent = 'Submitted Successfully!';
+      this.style.backgroundColor = '#10b981';
+      
+      // Redirect to thank you page after a short delay
+      setTimeout(() => {
+        window.location.href = "/thank-you/?token=1b495e47-aca4-4446-816c-9e78e7f24a02&message=Assessment submitted successfully!";
+      }, 1500);
+    })
+    .catch(error => {
+      console.error('Error submitting assessment:', error);
+      this.textContent = 'Submit';
+      this.disabled = false;
+      this.style.backgroundColor = '#059669';
+      
+      // Show more detailed error message
+      let errorMessage = 'Error submitting assessment. Please try again.';
+      if (error.message.includes('HTTP')) {
+        errorMessage = `Server Error: ${error.message}`;
+      } else if (error.message.includes('Failed to fetch')) {
+        errorMessage = 'Network Error: Unable to connect to server. Please check your connection.';
+      }
+      
+      alert(errorMessage);
+    });
+  });
+
+  function disableAllButtons() {
+    // Disable navigation buttons
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    
+    if (prevBtn) prevBtn.disabled = true;
+    if (nextBtn) nextBtn.disabled = true;
+    if (submitBtn) submitBtn.disabled = true;
+
+    // Disable all Clear Response links
+    document.querySelectorAll('a[onclick^="clearResponse"]').forEach(link => {
+      link.classList.add('pointer-events-none', 'opacity-50');
+      link.onclick = function(e) { e.preventDefault(); return false; };
+      link.tabIndex = -1;
+    });
+
+    // Disable all radio buttons
+    document.querySelectorAll('input[type="radio"]').forEach(radio => {
+      radio.disabled = true;
+    });
+
+    // Hide question panel
+    const questionPanel = document.querySelector('.max-w-6xl');
+    if (questionPanel) {
+      questionPanel.style.display = 'none';
+    }
+  }
+
+  function disableAllButtonsForSubmission() {
+    // This function is specifically for normal submission (not violation termination)
+    // Disable navigation buttons
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    
+    if (prevBtn) prevBtn.disabled = true;
+    if (nextBtn) nextBtn.disabled = true;
+    if (submitBtn) submitBtn.disabled = true;
+
+    // Disable all Clear Response links
+    document.querySelectorAll('a[onclick^="clearResponse"]').forEach(link => {
+      link.classList.add('pointer-events-none', 'opacity-50');
+      link.onclick = function(e) { e.preventDefault(); return false; };
+      link.tabIndex = -1;
+    });
+
+    // Disable all radio buttons
+    document.querySelectorAll('input[type="radio"]').forEach(radio => {
+      radio.disabled = true;
+    });
+
+    // Hide question panel but keep submit button visible for feedback
+    const questionPanel = document.querySelector('.max-w-6xl');
+    if (questionPanel) {
+      questionPanel.style.display = 'none';
+    }
+  }
+
+    // ✅ Initialize the first question on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      if (localStorage.getItem('assessmentSubmitted') === 'true') {
+        disableAllButtons();
+        document.getElementById('submitWrapper').classList.add('hidden');
+        document.getElementById('feedback').textContent = '✅ Assessment already submitted. Thank you.';
+        document.getElementById('feedback').className = 'bg-blue-500 p-2 rounded text-white text-center';
+        document.getElementById('feedback').classList.remove('hidden');
+      } else {
+        if (questions.length > 0) {
+          showQuestion(0);
+          // Ensure submit button is visible on last question
+          if (questions.length === 1) {
+            const submitWrapper = document.getElementById('submitWrapper');
+            if (submitWrapper) {
+              submitWrapper.classList.remove('hidden');
+            }
+          }
+        }
+      }
+    });
+        // ✅ Prevent browser back after submission
+    window.history.pushState(null, "", window.location.href);
+    window.onpopstate = function () {
+      if (localStorage.getItem('assessmentSubmitted') === 'true') {
+        window.location.href = "/thank-you/";
+      }
+    };
+  </script>
+
+  <!-- Proxy Detection System -->
+  <script>
+    // ==========================
+    // PROXY DETECTION VARIABLES
+    // ==========================
+    let streamInterval = null;
+    let cameraReady = false;
+    let isCameraOn = true;
+    let lastPersonDetectedTime = Date.now();
+    let noPersonPopupShown = false;
+    const videoElement = document.getElementById('webcam-video');
+    const popupContainer = document.getElementById('popupContainer');
+
+    // Violation count tracking
+    let violationCount = 0;
+    const violationLimit = 4;
+
+    // Detection thresholds and timing
+    const NO_PERSON_THRESHOLD = 10000; // 10 seconds without person detection
+    const DETECTION_PAUSE_DURATION = 7000; // 7 seconds pause after violation
+    let isDetectionPaused = false;
+    let pauseTimeout = null;
+
+    // ==========================
+    // CAMERA INITIALIZATION
+    // ==========================
+    window.addEventListener('DOMContentLoaded', function() {
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        navigator.mediaDevices.getUserMedia({ video: true, audio: false })
+          .then(function(stream) {
+            videoElement.srcObject = stream;
+            videoElement.onloadedmetadata = function() {
+              cameraReady = true;
+              startDetection(); // Start detection once camera is ready
+            };
+          })
+          .catch(function(err) {
+            console.error('Camera access denied:', err);
+            showPopup('Camera access required for assessment');
+          });
+      } else {
+        console.error('Camera not supported');
+        showPopup('Camera not supported');
+      }
+    });
+
+    // ==========================
+    // DETECTION CONTROL
+    // ==========================
+    function startDetection() {
+      if (!streamInterval && !isDetectionPaused) {
+        streamInterval = setInterval(sendFrame, 1000); // Check every second for threshold detection
+        console.log("Detection started.");
+      }
+    }
+
+    function stopDetection() {
+      if (streamInterval) {
+        clearInterval(streamInterval);
+        streamInterval = null;
+        console.log("Detection stopped.");
+      }
+    }
+
+    function pauseDetection() {
+      if (isDetectionPaused) return; // Already paused
+      
+      isDetectionPaused = true;
+      stopDetection();
+      console.log(`Detection paused for ${DETECTION_PAUSE_DURATION/1000} seconds to allow settling.`);
+      
+      // Clear any existing pause timeout
+      if (pauseTimeout) {
+        clearTimeout(pauseTimeout);
+      }
+      
+      // Resume detection after pause duration
+      pauseTimeout = setTimeout(() => {
+        isDetectionPaused = false;
+        if (isCameraOn) {
+          startDetection();
+          console.log("Detection resumed after pause.");
+        }
+      }, DETECTION_PAUSE_DURATION);
+    }
+
+    // ==========================
+    // POPUP ALERTS
+    // ==========================
+    function showPopup(message) {
+      const popup = document.createElement('div');
+      popup.className = 'popup-message';
+      popup.textContent = message;
+      popupContainer.appendChild(popup);
+      setTimeout(() => popup.remove(), 6000);
+    }
+
+    // ==========================
+    // Register Violation with 7-second pause for settling
+    // ==========================
+    function registerViolation(reason) {
+      violationCount += 1;
+
+      if (violationCount >= violationLimit) {
+        showPopup(`❌ Maximum warnings reached. Assessment is ending.`);
+        endInterview();
+      } else {
+        showPopup(`⚠️ ${reason} `);
+        pauseDetection(); // Pause detection for 7 seconds to allow settling
+      }
+    }
+
+    // ==========================
+    // END INTERVIEW FUNCTION
+    // ==========================
+    function endInterview() {
+      // Stop detection and clear any pending timeouts
+      stopDetection();
+      if (pauseTimeout) {
+        clearTimeout(pauseTimeout);
+      }
+      
+      // Disable all functionality
+      disableAllButtons();
+      
+      // Hide assessment content and show only video screen
+      hideAssessmentContent();
+      
+      // Show final message
+      showPopup('❌ Assessment terminated due to violations.');
+      
+      // Redirect to thank you page after delay
+      setTimeout(() => {
+        window.location.href = "/thank-you/?token=1b495e47-aca4-4446-816c-9e78e7f24a02&message=Assessment terminated due to violations.";
+      }, 3000);
+    }
+
+    // ==========================
+    // HIDE ASSESSMENT CONTENT FUNCTION
+    // ==========================
+    function hideAssessmentContent() {
+      // Hide the main assessment container
+      const assessmentContainer = document.querySelector('.max-w-6xl');
+      if (assessmentContainer) {
+        assessmentContainer.style.display = 'none';
+      }
+      
+      // Hide the sidebar
+      const sidebar = document.querySelector('.bg-gray-100');
+      if (sidebar) {
+        sidebar.style.display = 'none';
+      }
+      
+      // Hide navigation buttons
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const submitBtn = document.getElementById('submitBtn');
+      
+      if (prevBtn) prevBtn.style.display = 'none';
+      if (nextBtn) nextBtn.style.display = 'none';
+      if (submitBtn) submitBtn.style.display = 'none';
+      
+      // Hide timer
+      const timer = document.getElementById('timer');
+      if (timer) {
+        timer.style.display = 'none';
+      }
+      
+      // Show only the video feed
+      const videoContainer = document.querySelector('.video-container');
+      if (videoContainer) {
+        videoContainer.style.position = 'fixed';
+        videoContainer.style.top = '0';
+        videoContainer.style.left = '0';
+        videoContainer.style.width = '100%';
+        videoContainer.style.height = '100%';
+        videoContainer.style.zIndex = '1000';
+        videoContainer.style.backgroundColor = '#000';
+      }
+    }
+
+    // ==========================
+    // SEND FRAME TO BACKEND - THRESHOLD DETECTION
+    // ==========================
+    function sendFrame() {
+      if (!cameraReady || !isCameraOn || isDetectionPaused) return;
+
+      let canvas = document.createElement('canvas');
+      canvas.width = videoElement.videoWidth;
+      canvas.height = videoElement.videoHeight;
+      canvas.getContext('2d').drawImage(videoElement, 0, 0);
+
+      canvas.toBlob(blob => {
+        let formData = new FormData();
+        formData.append('image', blob, 'frame.jpg');
+        fetch('/video_stream/', {
+          method: 'POST',
+          body: formData
+        })
+        .then(res => res.json())
+        .then(data => {
+          if (data.status === 'success') {
+            const persons = data.persons || 0;
+            const gadgets = data.gadgets || [];
+
+            const now = Date.now();
+
+            // Update person detection time if person is detected
+            if (persons > 0) {
+              lastPersonDetectedTime = now;
+              noPersonPopupShown = false;
+            }
+
+            // Check threshold for no person detection
+            const timeSincePerson = now - lastPersonDetectedTime;
+            if (persons === 0 && timeSincePerson >= NO_PERSON_THRESHOLD && !noPersonPopupShown) {
+              registerViolation("No participant detected for 10 seconds. Please stay in frame.");
+              noPersonPopupShown = true;
+            }
+
+            // Check for multiple people (immediate violation)
+            if (persons > 1) {
+              registerViolation(`Multiple people detected`);
+            }
+
+            // Check for electronic devices (immediate violation)
+            if (gadgets.length > 0) {
+              registerViolation("Electronic device detected: " + gadgets.join(', '));
+            }
+
+          } else {
+            showPopup(data.alert || 'Error occurred');
+          }
+        })
+        .catch(err => console.error('Error:', err));
+      }, 'image/jpeg');
+    }
+
+    function fetchLog() {
+      fetch('/get_log/')
+        .then(res => res.json())
+        .then(data => console.log('Log:', data))
+        .catch(err => console.error('Log error:', err));
+    }
+
+    // ==========================
+    // PAGE VISIBILITY HANDLING
+    // ==========================
+    document.addEventListener('visibilitychange', function() {
+      if (document.hidden) {
+        showPopup('⚠️ Tab switching detected. Please stay on this page.');
+        registerViolation('Tab switching detected');
+      }
+    });
+
+    // ==========================
+    // KEYBOARD SHORTCUT PREVENTION
+    // ==========================
+    document.addEventListener('keydown', function(e) {
+      // Prevent common shortcuts
+      if ((e.ctrlKey || e.metaKey) && (
+        e.key === 'c' || // Copy
+        e.key === 'v' || // Paste
+        e.key === 'a' || // Select all
+        e.key === 'z' || // Undo
+        e.key === 'y' || // Redo
+        e.key === 'f' || // Find
+        e.key === 'p' || // Print
+        e.key === 's' || // Save
+        e.key === 'u' || // View source
+        e.key === 'i' || // Inspect
+        e.key === 'j' || // Developer tools
+        e.key === 'k'    // Developer tools
+      )) {
+        e.preventDefault();
+        showPopup('⚠️ Keyboard shortcuts are disabled during assessment.');
+        registerViolation('Keyboard shortcut attempted');
+      }
+    });
+
+    // ==========================
+    // RIGHT CLICK PREVENTION
+    // ==========================
+    document.addEventListener('contextmenu', function(e) {
+      e.preventDefault();
+      showPopup('⚠️ Right-click is disabled during assessment.');
+      registerViolation('Right-click attempted');
+    });
+
+    // ==========================
+    // CLEANUP ON PAGE UNLOAD
+    // ==========================
+    window.addEventListener('beforeunload', function() {
+      stopDetection();
+      if (pauseTimeout) {
+        clearTimeout(pauseTimeout);
+      }
+    });
+  </script>
+
+  </body>
+  </html>
